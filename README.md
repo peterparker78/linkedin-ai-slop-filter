@@ -19,7 +19,7 @@ Collapsed posts shrink to a one-line bar with a **Show** button, so false positi
 # or: ./setup-ollama.sh gemma3:4b
 ```
 
-This allows Chrome extensions to call the local Ollama API (`OLLAMA_ORIGINS`), persists that setting across reboots, restarts Ollama, and pulls the model. Skip this step entirely if you want heuristics-only filtering.
+This allows Chrome and Safari extensions to call the local Ollama API (`OLLAMA_ORIGINS`), persists that setting across reboots, restarts Ollama, and pulls the model. Skip this step entirely if you want heuristics-only filtering.
 
 ### 2. Extension
 
@@ -27,6 +27,20 @@ This allows Chrome extensions to call the local Ollama API (`OLLAMA_ORIGINS`), p
 2. Enable **Developer mode** (top right)
 3. Click **Load unpacked** and select this folder
 4. Visit linkedin.com — the popup (toolbar icon) shows filtering status, hidden-post count, Ollama status, model, and thresholds
+
+### Safari
+
+The `safari/` folder is the Safari build: the same filter, without click-to-hide (use Safari's own **Hide Distracting Items**). `heuristics.js`, `background.js` and `styles.css` stay single-source in the root; copy them in first:
+
+```bash
+./sync-safari.sh           # re-run after editing any shared file
+```
+
+1. Safari → Settings → Advanced → tick **Show features for web developers**
+2. Settings → Developer → **Add Temporary Extension…** and choose the `safari/` folder
+3. Allow the extension on linkedin.com when Safari asks (or via the toolbar icon)
+
+A temporary extension is removed when Safari quits; re-add it each time. `./setup-ollama.sh` already allows Safari's `safari-web-extension://` origin.
 
 ## Tuning
 

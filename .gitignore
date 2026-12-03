@@ -2,3 +2,6 @@
 .claude/settings.local.json
 .DS_Store
 CLAUDE.md
+safari/heuristics.js
+safari/background.js
+safari/styles.css

@@ -8,7 +8,8 @@ const CLAUDE_MODEL = 'claude-opus-5';
 const MAX_QUEUE = 10; // beyond this, borderline posts are just left visible
 
 // Allow content scripts to read/write session stats.
-chrome.storage.session.setAccessLevel({ accessLevel: 'TRUSTED_AND_UNTRUSTED_CONTEXTS' });
+// Optional call: Safari may lack it, and an uncaught throw here would stop the worker.
+chrome.storage.session.setAccessLevel?.({ accessLevel: 'TRUSTED_AND_UNTRUSTED_CONTEXTS' });
 
 const SYSTEM_PROMPT = `You classify LinkedIn posts as AI-generated or human-written.
 
